@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personnel Certification | UNIFIED Inspection Company Limited</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --navy: #0f172a;
+      --muted: #475569;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background-color: var(--navy);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .topbar strong {
+      color: var(--accent);
+    }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand img {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-back {
+      background-color: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .btn-back:hover {
+      background-color: var(--surface);
+    }
+
+    .btn-download {
+      background-color: var(--accent);
+      color: var(--navy);
+      border: 1px solid var(--accent-hover);
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-download:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .cert-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+    }
+
+    .cert-banner {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .cert-banner h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .cert-banner p {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background-color: var(--border);
+    }
+
+    .detail-item {
+      background-color: #ffffff;
+      padding: 1.15rem 1.5rem;
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .cert-footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+      .cert-banner h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span><strong>Doc. No.:</strong> UR-HR-040 &bull; Issue No.: 01 &bull; Rev. No.: 00 (22-FEB-2022)</span>
+      <span><strong>Mob:</strong> +966 558920973</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="/logo-unified-hd.png" alt="UNIFIED Inspection Company Limited Logo" />
+        <div>
+          <div class="brand-title">UNIFIED INSPECTION COMPANY LIMITED</div>
+          <div class="brand-sub">C.R. No.: 2055129713 &bull; Al Jubail, Kingdom of Saudi Arabia</div>
+        </div>
+      </a>
+
+      <div class="actions">
+        <a href="index.html" class="btn-back">&larr; Back to Home</a>
+        <a href="/certificate.pdf" download="UNIFIED-Certificate-Babar-Sohail-Khan.pdf" class="btn-download">
+          Download PDF Certificate
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cert-card">
+      <div class="cert-banner">
+        <span class="pill">Personnel Certification Record</span>
+        <h1>ID Card Issuance for Personnel Certification</h1>
+        <p>PILING RIG MACHINE OPERATOR &mdash; EQUIPMENT OPERATOR</p>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="detail-label">Person Name</div>
+          <div class="detail-value">BABAR SOHAIL KHAN</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Iqama Number</div>
+          <div class="detail-value">255 174 2683</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Work Order Ref</div>
+          <div class="detail-value">U-WO-JUL 2024-010</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">ID Card Number</div>
+          <div class="detail-value">U-ID-NM-N-242140</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Designation</div>
+          <div class="detail-value">EQUIPMENT OPERATOR</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Company Name</div>
+          <div class="detail-value">PRIVATE</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Date of Issuance</div>
+          <div class="detail-value">NOV 25, 2026</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Date of Expiration</div>
+          <div class="detail-value">NOV 24, 2027</div>
+        </div>
+      </div>
+
+      <div class="cert-footer">
+        <span><strong>Verification:</strong> T: +966 13 363 4909 &bull; M: info@unifiedarabia.com</span>
+        <span><strong>Address:</strong> P.O. Box 8951, Al Areifi, Al Jubail - 35525, KSA</span>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
